@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: #fff; font-family: Arial, sans-serif; }
+header, main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+header img { width: 110px; }
+h1 { flex: 1; margin: 0; color: #e13e2f; }
+h2 { margin-top: 0; color: #f38b71; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+section { background: #0b0b0b; border: 1px solid #5b0d11; border-radius: 8px; padding: 16px; }
+.wide, #message { grid-column: 1 / -1; }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; }
+input, select, button { min-height: 42px; padding: 0 10px; border-radius: 6px; font-size: 15px; background: #000; color: #fff; border: 1px solid #8e1619; }
+button { background: #8e1619; cursor: pointer; font-weight: bold; }
+button:hover { background: #5b0d11; }
+#message { margin: 0; min-height: 22px; color: #f38b71; font-weight: bold; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #3d0709; }
+th, td { padding: 8px; border-bottom: 1px solid #5b0d11; text-align: left; }
+.overdue { color: #f38b71; font-weight: bold; }
+td select { margin-right: 6px; }

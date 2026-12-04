@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHRentals Clerk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MovieHRentals logo">
+    <h1>Clerk Desk</h1>
+    <label>Clerk on duty <select id="staff"></select></label>
+  </header>
+  <main>
+    <p id="message" role="status"></p>
+    <section>
+      <h2>Register Customer</h2>
+      <form id="customer-form">
+        <label>First name <input name="first_name" required maxlength="30"></label>
+        <label>Last name <input name="last_name" required maxlength="30"></label>
+        <label>Email <input name="email" type="email" required maxlength="100"></label>
+        <label>Phone number <input name="phone_num" required maxlength="15"></label>
+        <label>Address <input name="address" maxlength="100"></label>
+        <button>Register</button>
+      </form>
+    </section>
+    <section>
+      <h2>New Rental</h2>
+      <form id="rental-form">
+        <label>Customer <select name="customer_id" id="customer" required></select></label>
+        <label>Movie <select name="movie_id" id="movie" required></select></label>
+        <button>Rent</button>
+      </form>
+    </section>
+    <section class="wide">
+      <h2>Rentals</h2>
+      <label>Show <select id="filter">
+        <option value="open">Current and overdue</option>
+        <option value="Overdue">Overdue only</option>
+        <option value="all">All rentals</option>
+      </select></label>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Customer</th><th>Movie</th><th>Copy</th><th>Due</th><th>Status</th><th>Late fee</th><th>Return</th></tr></thead>
+          <tbody id="rentals"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="clerk.js"></script>
+</body>
+</html>
