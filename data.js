@@ -24,6 +24,23 @@ const movies = films.map(([title, release_year, duration, description, genres], 
   director: { director_id: 101 + i, director_name: directors[i] },
   copies: copies.filter((c) => c.movie_id === 201 + i).map(({ movie_id, ...copy }) => copy)
 }));
+const extras = [
+  [104, 'Saw', 2004, 103, 'Two strangers wake up trapped in a deadly game.', ['Thriller']],
+  [104, 'Insidious', 2010, 103, 'Parents try to save their son from a dark realm.', ['Supernatural']],
+  [104, 'Insidious: Chapter 2', 2013, 106, 'A haunted family uncovers a secret from the past.', ['Supernatural']],
+  [104, 'The Conjuring 2', 2016, 134, 'Investigators help a family haunted in London.', ['Haunted House']],
+  [111, 'Oculus', 2013, 104, 'Siblings confront a mirror they blame for a tragedy.', ['Psychological']],
+  [111, 'Hush', 2016, 81, 'A deaf writer faces an intruder at her remote home.', ['Slasher']],
+  [111, 'Ouija: Origin of Evil', 2016, 99, 'A fake seance business invites a real presence.', ['Possession']],
+  [111, "Gerald's Game", 2017, 103, 'A woman is left handcuffed in an isolated house.', ['Psychological']],
+  [111, 'Doctor Sleep', 2019, 152, 'A grown Danny Torrance protects a gifted girl.', ['Supernatural']]
+];
+const names = { 104: 'James Wan', 111: 'Mike Flanagan' };
+extras.forEach(([director_id, title, release_year, duration, description, genres], i) => movies.push({
+  movie_id: 211 + i, title, release_year, duration, description, genres,
+  director: { director_id, director_name: names[director_id] },
+  copies: [0, 1].map((n) => ({ copy_id: 413 + i * 2 + n, copy_status: 'Available', copy_condition: 'Good' }))
+}));
 const people = [['Ana', 'Reyes', 'Carmen'], ['Ben', 'Santos', 'Nazareth'], ['Carla', 'Lim', 'Lapasan'], ['Dino', 'Cruz', 'Bulua'], ['Ella', 'Tan', 'Kauswagan'], ['Franco', 'Uy', 'Macasandig'], ['Gia', 'Ramos', 'Gusa'], ['Hans', 'Go', 'Puerto'], ['Iris', 'Dela Cruz', 'Balulang'], ['Jolo', 'Abad', 'Camaman-an']];
 const pad = (n) => String(n).padStart(2, '0');
 const customers = people.map(([first_name, last_name, area], i) => ({

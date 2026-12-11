@@ -80,7 +80,7 @@ $('customer-form').addEventListener('submit', (event) => {
 
 $('rental-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const body = { ...Object.fromEntries(new FormData(event.target)), staff_id: $('staff').value };
+  const body = Object.fromEntries(new FormData(event.target));
   run(async () => {
     const rental = await api('/rentals', 'POST', body);
     say('Rented. Due on ' + rental.due_date + '. Fee: PHP ' + rental.rental_fee.toFixed(2));
@@ -89,12 +89,4 @@ $('rental-form').addEventListener('submit', (event) => {
 
 $('filter').addEventListener('change', showRentals);
 
-(async () => {
-  try {
-    const staff = await api('/staff');
-    $('staff').replaceChildren(...staff.map((s) => option(s.staff_id, s.first_name + ' ' + s.last_name)));
-    await load();
-  } catch (error) {
-    say(error.message);
-  }
-})();
+load().catch((error) => say(error.message));

@@ -34,7 +34,7 @@ const Staff = model('Staff', new Schema({
   first_name: text(30),
   last_name: text(30),
   role: { type: String, enum: ['Administrator', 'Manager', 'Clerk', 'Inventory'], required: true },
-  email: { ...text(100), unique: true },
+  email: { ...text(100), lowercase: true, unique: true, match: /^\S+@\S+\.\S+$/ },
   password_hash: text(255)
 }, options), 'staff');
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHRentals Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MovieHRentals logo">
+    <h1>Horror Movie Catalog</h1>
+    <nav><a href="/login.html">Staff login</a></nav>
+  </header>
+  <main>
+    <p id="message" role="status"></p>
+    <section class="wide">
+      <form id="filters" class="filters">
+        <label>Search <input id="search" type="search" placeholder="Title, director or genre" maxlength="100"></label>
+        <label>Genre <select id="genre"></select></label>
+        <label>Show <select id="stock">
+          <option value="all">All movies</option>
+          <option value="available">Available now</option>
+        </select></label>
+      </form>
+      <p class="note">To rent a movie, visit our counter. A clerk will register you and give you a copy.</p>
+    </section>
+    <div id="catalog" class="wide catalog"></div>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>

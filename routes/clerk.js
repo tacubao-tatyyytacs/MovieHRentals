@@ -1,18 +1,8 @@
 const router = require('express').Router();
-const { Movie, Customer, Staff, Rental } = require('../models');
+const { Movie, Customer, Rental } = require('../models');
 const rules = require('../utils/rules');
 
-const fail = (status, message) => Object.assign(new Error(message), { status });
-const nextId = async (Model, key, start) => {
-  const last = await Model.findOne().sort({ [key]: -1 }).lean();
-  return last ? last[key] + 1 : start;
-};
-const number = (value, name) => {
-  const n = Number(value);
-  if (!Number.isInteger(n) || n < 1) throw fail(400, name + ' is required');
-  return n;
-};
-const string = (value) => typeof value === 'string' ? value.trim() : '';
+const { fail, nextId, number, string } = require('../utils/http');
 
 router.get('/customers', async (req, res) => {
   res.json(await Customer.find({}, '-_id').sort({ last_name: 1 }).lean());
@@ -25,10 +15,6 @@ router.post('/customers', async (req, res) => {
   data.customer_id = await nextId(Customer, 'customer_id', 501);
   data.registration_date = rules.today();
   res.status(201).json(await Customer.create(data));
-});
-
-router.get('/staff', async (req, res) => {
-  res.json(await Staff.find({ role: 'Clerk' }, '-_id staff_id first_name last_name').lean());
 });
 
 router.get('/movies', async (req, res) => {
@@ -60,10 +46,9 @@ router.post('/rentals', async (req, res) => {
   const body = req.body || {};
   const movie_id = number(body.movie_id, 'Movie');
   const customer_id = number(body.customer_id, 'Customer');
-  const staff_id = number(body.staff_id, 'Staff');
+  const staff_id = req.staff.staff_id;
   if (!await Movie.exists({ movie_id })) throw fail(404, 'Movie not found');
   if (!await Customer.exists({ customer_id })) throw fail(404, 'Customer not found');
-  if (!await Staff.exists({ staff_id })) throw fail(404, 'Staff not found');
 
   const before = await Movie.findOneAndUpdate(
     { movie_id, 'copies.copy_status': 'Available' },

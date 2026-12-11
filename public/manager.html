@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHRentals Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MovieHRentals logo">
+    <h1>Manager Dashboard</h1>
+    <nav id="nav"></nav>
+    <span id="who"></span>
+    <button id="print" type="button">Print reports</button>
+    <button id="logout" type="button">Log out</button>
+  </header>
+  <main>
+    <p id="message" role="status"></p>
+    <div id="summary" class="wide cards"></div>
+    <section class="wide">
+      <h2>Overdue Rentals</h2>
+      <div class="scroll"><table id="overdue"></table></div>
+    </section>
+    <section class="wide">
+      <h2>Movie Inventory</h2>
+      <div class="scroll"><table id="inventory"></table></div>
+    </section>
+    <section class="wide">
+      <h2>Rental History</h2>
+      <label>Customer <select id="customer"></select></label>
+      <div class="scroll"><table id="history"></table></div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHRentals Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MovieHRentals logo">
+    <h1>Admin</h1>
+    <nav id="nav"></nav>
+    <span id="who"></span>
+    <button id="logout" type="button">Log out</button>
+  </header>
+  <main>
+    <p id="message" role="status"></p>
+    <section>
+      <h2 id="movie-form-title">Add Movie</h2>
+      <form id="movie-form">
+        <label>Title <input name="title" required maxlength="100"></label>
+        <label>Release year <input name="release_year" type="number" min="1888" max="2100" required></label>
+        <label>Duration (minutes) <input name="duration" type="number" min="1" max="600" required></label>
+        <label>Director <input name="director_name" required maxlength="50"></label>
+        <label>Genres (separate with commas) <input name="genres" maxlength="200"></label>
+        <label>Description <textarea name="description" maxlength="500" rows="3"></textarea></label>
+        <label id="copy-count-label">Starting copies <input name="copy_count" type="number" min="0" max="10" value="1"></label>
+        <button id="movie-save">Add movie</button>
+        <button id="movie-cancel" type="button" hidden>Cancel editing</button>
+      </form>
+    </section>
+    <section class="wide">
+      <h2>Movies</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Title</th><th>Year</th><th>Director</th><th>Genres</th><th>Available</th><th>Actions</th></tr></thead>
+          <tbody id="movies"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="wide" id="copies-panel" hidden>
+      <h2 id="copies-title">Copies</h2>
+      <form id="copy-form" class="inline">
+        <label>Condition of the new copy <input name="copy_condition" maxlength="50" value="Good"></label>
+        <button>Add copy</button>
+      </form>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Copy</th><th>Status</th><th>Condition</th><th>Actions</th></tr></thead>
+          <tbody id="copies"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="staff-form-section" hidden>
+      <h2>Add Staff Account</h2>
+      <form id="staff-form">
+        <label>First name <input name="first_name" required maxlength="30"></label>
+        <label>Last name <input name="last_name" required maxlength="30"></label>
+        <label>Email <input name="email" type="email" required maxlength="100"></label>
+        <label>Role <select name="role" required>
+          <option>Clerk</option>
+          <option>Manager</option>
+          <option>Inventory</option>
+          <option>Administrator</option>
+        </select></label>
+        <label>Password (at least 8 characters) <input name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password"></label>
+        <button>Create account</button>
+      </form>
+    </section>
+    <section class="wide" id="staff-section" hidden>
+      <h2>Staff Accounts</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>New password</th><th>Actions</th></tr></thead>
+          <tbody id="staff"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

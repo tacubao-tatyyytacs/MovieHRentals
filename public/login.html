@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovieHRentals Staff Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="MovieHRentals logo">
+    <h1>Staff Login</h1>
+    <nav><a href="/">Public catalog</a></nav>
+  </header>
+  <main class="narrow">
+    <p id="message" role="status"></p>
+    <section>
+      <form id="login-form">
+        <label>Email <input name="email" type="email" required maxlength="100" autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required maxlength="100" autocomplete="current-password"></label>
+        <button>Log in</button>
+      </form>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>
