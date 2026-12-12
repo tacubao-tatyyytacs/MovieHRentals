@@ -202,6 +202,10 @@ $('staff-form').addEventListener('submit', (event) => {
 
 window.ready.then(async (user) => {
   me = user;
+  if (me.role === 'Inventory') {
+    document.querySelector('h1').textContent = 'Inventory';
+    document.title = 'MovieHRentals Inventory';
+  }
   await run(() => null);
   if (me.role === 'Administrator') {
     $('staff-form-section').hidden = false;

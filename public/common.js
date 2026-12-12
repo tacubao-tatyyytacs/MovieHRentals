@@ -9,7 +9,7 @@ const LINKS = {
   Administrator: [['Admin', '/admin.html'], ['Manager', '/manager.html'], ['Clerk', '/clerk.html']],
   Manager: [['Manager', '/manager.html'], ['Clerk', '/clerk.html']],
   Clerk: [['Clerk', '/clerk.html']],
-  Inventory: [['Admin', '/admin.html']]
+  Inventory: [['Inventory', '/admin.html']]
 };
 
 window.ready = (async () => {
